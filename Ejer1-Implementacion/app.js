@@ -90,3 +90,51 @@ pintarFicha("#ficha-principal", `Factura ${factura.numero}`, {
     "Precio por hora": `${factura.precioUnitario} ${configuracion.moneda}`,
     Importe: `${importe} ${configuracion.moneda}`
 });
+
+// Ejercicio 1.2
+
+// Creamos una referencia a la factura original
+const alias = factura;
+
+console.log(alias === factura);
+
+// Creamos una copia superficial de la factura
+const copiaSuperficial = { ...factura };
+
+console.log(copiaSuperficial.cliente === factura.cliente);
+
+// Creamos una copia independiente de la factura
+const duplicado = structuredClone(factura);
+
+// Modificamos los datos del duplicado
+duplicado.numero = "F-2026-0002";
+duplicado.unidades = 5;
+duplicado.cliente.email = "samumartinez@example.com";
+
+// Cambiamos los kilómetros del vehículo en la segunda visita
+duplicado.vehiculo.kilometros = 130000;
+
+// Comprobamos que los clientes ya no comparten el mismo objeto
+console.log(duplicado.cliente === factura.cliente);
+
+// La copia con ... no era suficiente porque los objetos
+// anidados seguían compartidos con la factura original.
+
+// Calculamos el importe del duplicado
+const importeDuplicado = duplicado.unidades * duplicado.precioUnitario;
+
+// Mostramos la ficha del duplicado
+pintarFicha("#oferta", `Factura ${duplicado.numero}`, {
+    Fecha: duplicado.fecha,
+    Cliente: duplicado.cliente.nombre,
+    NIF: duplicado.cliente.nif,
+    Email: duplicado.cliente.email,
+    Taller: duplicado.emisor.nombre,
+    Matrícula: duplicado.vehiculo.matricula,
+    Modelo: duplicado.vehiculo.modelo,
+    Kilómetros: duplicado.vehiculo.kilometros,
+    Concepto: duplicado.concepto,
+    Horas: duplicado.unidades,
+    "Precio por hora": `${duplicado.precioUnitario} ${configuracion.moneda}`,
+    Importe: `${importeDuplicado} ${configuracion.moneda}`
+});
